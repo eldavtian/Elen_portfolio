@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elen Davtyan |  portfolio</title>
+  <meta name="description" content="Elen Davtyan — Aspiring Data Analyst portfolio. SQL, Python, Tableau, Power BI projects and case studies.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- ===== WELCOME BANNER ===== -->
+  <div class="welcome-banner" id="welcomeBanner" role="status">
+    <div class="container welcome-banner__inner">
+      <p data-i18n="welcome_text">👋 Welcome! Feel free to explore my Data Analyst portfolio — projects, skills, and background.</p>
+      <button id="welcomeDismiss" class="welcome-banner__close" data-i18n="welcome_dismiss">Got it</button>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="navbar__logo">Elen Davtyan</a>
+
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+
+      <nav class="navbar__nav" id="navbarNav">
+        <ul class="navbar__links">
+          <li><a href="#home" class="nav-link" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav_about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav_skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#education" class="nav-link" data-i18n="nav_education">Education</a></li>
+          <li><a href="#experience" class="nav-link" data-i18n="nav_experience">Experience</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__grid">
+
+          <div class="hero__text">
+            <p class="hero__location" data-i18n="hero_location">Yerevan, Armenia</p>
+            <h1 class="hero__name">Elen Davtyan</h1>
+            <h2 class="hero__title" data-i18n="hero_title">Data Analyst</h2>
+            <p class="hero__statement" data-i18n="hero_statement">
+              Open to data-driven opportunities
+            </p>
+
+            <ul class="hero__stack" aria-label="Core tools">
+              <li>SQL</li>
+              <li>Python</li>
+              <li>Tableau</li>
+              <li>Power BI</li>
+              <li>Excel</li>
+            </ul>
+
+            <div class="hero__actions">
+              <a href="#projects" class="btn btn--primary" data-i18n="btn_view_projects">View Projects</a>
+              <a href="assets/cv/ElenDavtyan_CV.pdf" class="btn btn--secondary" download data-i18n="btn_download_cv">Download CV</a>
+              <a href="https://github.com/elendavtian" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/elen-davtyan-41b06b29b/" class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+
+          <!-- <div class="hero__panel">
+            <div class="dash-card" aria-hidden="true">
+              <div class="dash-card__header">
+                <span class="dash-card__title">Weekly performance</span>
+                <span class="dash-card__period">Sample view</span>
+              </div>
+
+              <div class="dash-card__chart">
+                <svg viewBox="0 0 220 110" preserveAspectRatio="none" role="presentation">
+                  <line x1="0" y1="82" x2="220" y2="82" class="dash-card__baseline"/>
+                  <rect x="6"   y="44" width="24" height="38" rx="3" class="dash-bar dash-bar--a"/>
+                  <rect x="46"  y="28" width="24" height="54" rx="3" class="dash-bar dash-bar--b"/>
+                  <rect x="86"  y="51" width="24" height="31" rx="3" class="dash-bar dash-bar--c"/>
+                  <rect x="126" y="14" width="24" height="68" rx="3" class="dash-bar dash-bar--a"/>
+                  <rect x="166" y="35" width="24" height="47" rx="3" class="dash-bar dash-bar--b"/>
+                  <path d="M18,60 L58,44 L98,58 L138,20 L178,34" class="dash-card__line"/>
+                </svg>
+              </div>
+
+              <div class="dash-card__kpis">
+                <div class="dash-kpi">
+                  <span class="dash-kpi__value" data-count-to="1204">0</span>
+                  <span class="dash-kpi__label">Rows processed</span>
+                </div>
+                <div class="dash-kpi">
+                  <span class="dash-kpi__value" data-count-to="24" data-suffix="%">0%</span>
+                  <span class="dash-kpi__label">Efficiency gain</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="dash-badge" aria-hidden="true">▲ 24%</span>
+            <p class="hero__panel-note">Illustrative dashboard preview — not live data</p>
+          </div> -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <h2 class="section-title reveal" data-i18n="about_title">About Me</h2>
+          <p>
+            I'm a Computer Science graduate from Yerevan State University with a growing focus
+            on data analytics. I'm drawn to the process of turning raw, messy data into something
+            a business can actually act on.
+          </p>
+          <p>
+            My background is a bit unusual for a Data Analyst: I started with front-end
+            development, working as a Front-End Developer and later developed a growing interest 
+            in working with data and understanding the insights behind the systems and products.
+          </p>
+          <p>
+            I'm currently strengthening my SQL, Python, and BI tooling through hands-on projects, 
+            working with data from cleaning and exploration to analysis, KPI development, and visualization.
+             I particularly enjoy solving problems where I can combine technical knowledge with analytical thinking to understand what the data is really saying.
+          </p>
+        </div>
+
+        <aside class="about__facts" aria-label="Quick facts">
+          <dl>
+            <div class="about__fact">
+              <dt>Education</dt>
+              <dd>BSc Computer Science <br>
+                 Informatics and Applied Mathematics <br>
+                  Yerevan State University (2022–2026)</dd>
+            </div>
+            <div class="about__fact">
+              <dt>Based in</dt>
+              <dd>Yerevan, Armenia</dd>
+            </div>
+            <div class="about__fact">
+              <dt>Focus areas</dt>
+              <dd>SQL &middot; Python &middot; Tableau &middot; Power BI</dd>
+            </div>
+            <div class="about__fact">
+              <dt>Languages</dt>
+              <dd>Armenian (native), English (fluent), Russian (fluent)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="skills_title">Skills</h2>
+        <div class="skills__grid reveal-stagger">
+
+          <div class="skill-card">
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V10M12 19V5M20 19v-7"/></svg>
+            </div>
+            <h3>Data Analysis</h3>
+            <ul>
+              <li>Microsoft Excel</li>
+              <li>SQL querying &amp; analysis</li>
+              <li>Python (Pandas) for data analysis</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+            </div>
+            <h3>SQL &amp; Databases</h3>
+            <ul>
+              <li>SQL Server (T-SQL)</li>
+              <li>PostgreSQL</li>
+              <li>Supabase</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18 9 9 0 0 1 0-18z"/><path d="M3 12h18M12 3v18"/></svg>
+            </div>
+            <h3>Data Visualization</h3>
+            <ul>
+              <li>Tableau</li>
+              <li>Power BI</li>
+              <li>draw.io (ER diagrams &amp; workflow schemas)</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            </div>
+            <h3>Front-End Development</h3>
+            <ul>
+              <li>HTML5, CSS3, JavaScript</li>
+              <li>React.js</li>
+              <li>Bootstrap, Tailwind CSS</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Tools &amp; Version Control</h3>
+            <ul>
+              <li>Git, GitHub, GitLab</li>
+              <li>Microsoft Office, Google Workspace</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg>
+            </div>
+            <h3>Mathematical Foundations</h3>
+            <ul>
+              <li>Statistics &amp; Probability</li>
+              <li>Combinatorics, Calculus</li>
+              <li>Linear Algebra, Differential Equations</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="projects_title">Projects</h2>
+        <p class="projects__intro" data-i18n="projects_intro">Click any project for full details.</p>
+        <div class="projects__filters" id="projectFilters"></div>
+        <div class="projects__grid reveal-stagger" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECT DETAIL MODAL ===== -->
+    <div class="project-modal" id="projectModal" aria-hidden="true">
+      <div class="project-modal__backdrop" id="projectModalBackdrop"></div>
+      <div class="project-modal__content" id="projectModalContent" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <button class="project-modal__close" id="projectModalClose" aria-label="Close project details">&times;</button>
+        <div id="projectModalBody"><!-- filled dynamically --></div>
+      </div>
+    </div>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="education">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="education_title">Education</h2>
+
+        <div class="timeline">
+
+          <div class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__date">2022 &ndash; 2026 &middot; Yerevan State University</span>
+              <h3>BSc Computer Science</h3>
+              <p>Faculty of Informatics and Applied Mathematics.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__date">Smart Code Academy</span>
+              <h3>Front-End Development Certification</h3>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="experience">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="experience_title">Experience</h2>
+
+        <div class="timeline">
+
+          <div class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__date">Jan 2024 &ndash; May 2024 &middot; Web Foundation</span>
+              <h3>Front-End Developer</h3>
+              <ul>
+                <li>Built responsive web interfaces and interactive UI components.</li>
+                <li>Collaborated with team members to implement design mockups and enhance user experience.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__date">Jan 2026 &ndash; March 2026 &middot; Gortsup Academy</span>
+              <h3>Operational Analyst &amp; Automation Internship</h3>
+              <ul>
+                <li>Conducted analysis of product features and workflows to identify gaps and improvement opportunities.</li>
+                <li>Assisted in defining analytics goals and key performance indicators to support product decision-making.</li>
+                <li>Collaborated with the team to prioritize features based on impact, compatibility, and business objectives.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GITHUB CTA ===== -->
+    <section id="github" class="github-cta">
+      <div class="container github-cta__inner">
+        <div class="github-cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.45-2.7 5.42-5.26 5.71.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A10.53 10.53 0 0 0 23.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
+        </div>
+        <h2 data-i18n="github_cta_title">More projects on GitHub</h2>
+        <p data-i18n="github_cta_text">Beyond the featured case studies above, you can browse my full project history and code directly.</p>
+        <a href="https://github.com/elendavtian" class="btn btn--primary" target="_blank" rel="noopener" data-i18n="github_cta_btn">Visit My GitHub &rarr;</a>
+      </div>
+    </section>
+
+    <!-- ===== CV CTA ===== -->
+    <section id="cv" class="cv-cta">
+      <div class="container cv-cta__inner">
+        <div class="cv-cta__text">
+          <h2 data-i18n="cv_cta_title"></h2>
+          <p data-i18n="cv_cta_text">Download my CV for a complete overview of my education, experience, and technical skills.</p>
+        </div>
+        <a href="assets/cv/ElenDavtyan_CV.pdf" class="btn btn--secondary" download data-i18n="cv_cta_btn">Download CV (PDF)</a>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="contact_title">Contact</h2>
+        <p class="contact__intro" data-i18n="contact_intro">I'm open to Data-driven opportunities  feel free to reach out through any of these channels.</p>
+        <div class="contact__grid reveal-stagger">
+
+          <a href="mailto:el.davtian04@gmail.com" class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="contact-card__label">Email</span>
+            <span class="contact-card__value">el.davtian04@gmail.com</span>
+          </a>
+
+          <a href="tel:+37443898929" class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span class="contact-card__label">Phone</span>
+            <span class="contact-card__value">+374 43 898929</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/elen-davtyan-41b06b29b/" class="contact-card" target="_blank" rel="noopener">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </span>
+            <span class="contact-card__label">LinkedIn</span>
+            <span class="contact-card__value"></span>
+          </a>
+
+          <a href="https://github.com/elendavtian" class="contact-card" target="_blank" rel="noopener">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.45-2.7 5.42-5.26 5.71.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A10.53 10.53 0 0 0 23.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
+            </span>
+            <span class="contact-card__label">GitHub</span>
+            <span class="contact-card__value">elendavtian</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__name">Elen Davtyan</span>
+        <span class="footer__title" data-i18n="footer_title">Data Analyst</span>
+      </div>
+      <div class="footer__links">
+        <a href="https://github.com/elendavtian" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/elen-davtyan-41b06b29b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:el.davtian04@gmail.com">Email</a>
+      </div>
+      <p class="footer__copy">&copy; <span id="footerYear"></span> <span data-i18n="footer_copy_suffix">Elen Davtyan. Built with HTML, CSS &amp; JavaScript.</span></p>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

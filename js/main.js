@@ -48,7 +48,39 @@ document.addEventListener('DOMContentLoaded', () => {
   sections.forEach(section => spyObserver.observe(section));
 
   /* ==========================================================
-     3. Projects: render cards + filters from projects-data.js
+     3. Scroll-reveal animations
+        Single, simple system: any element with class "reveal" fades
+        up once when it enters the viewport, then is left alone.
+        (Set up BEFORE project rendering so newly created project
+        cards can be registered with it immediately.)
+     ========================================================== */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  function observeReveal(el) {
+    revealObserver.observe(el);
+  }
+
+  function observeAllReveals(root = document) {
+    root.querySelectorAll('.reveal:not(.is-visible)').forEach(observeReveal);
+  }
+
+  // Static reveal elements already in the page (section titles, timeline
+  // items, skills/contact grids) — observed once on load.
+  observeAllReveals();
+
+  /* ==========================================================
+     4. Projects: render cards + filters from projects-data.js
+        Each card gets its own "reveal" class (same simple fade-up
+        used by Education/Experience) instead of a staggered grid
+        animation — avoids the flicker that came from re-triggering
+        a stagger animation on every filter click.
      ========================================================== */
   const projectsGrid = document.getElementById('projectsGrid');
   const projectFilters = document.getElementById('projectFilters');
@@ -56,8 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const CATEGORY_LABELS = { all: 'All', tableau: 'Tableau', sql: 'SQL', python: 'Python' };
 
   function projectIconSVG(category) {
-    // Simple, distinct monochrome icon per project type — used when no
-    // screenshot image is supplied for a project.
     const icons = {
       tableau: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V10M12 19V5M20 19v-7"/></svg>',
       sql:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>',
@@ -87,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
 
     projectsGrid.innerHTML = list.map(p => `
-      <article class="project-card" data-id="${p.id}" tabindex="0" role="button"
+      <article class="project-card reveal" data-id="${p.id}" tabindex="0" role="button"
                 aria-label="View details for ${p.title}">
         <div class="project-card__media">
           ${p.image ? `<img src="${p.image}" alt="${p.title} preview">` : `<span class="project-card__icon">${projectIconSVG(p.category)}</span>`}
@@ -110,10 +140,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+
+    // Register the freshly rendered cards with the same simple reveal
+    // system used everywhere else. Cards already inside the current
+    // viewport reveal almost immediately (one clean fade, no flicker);
+    // cards further down wait until scrolled into view, same as the
+    // Education/Experience timeline items.
+    observeAllReveals(projectsGrid);
   }
 
   /* ==========================================================
-     4. Project detail modal
+     5. Project detail modal
      ========================================================== */
   const modal = document.getElementById('projectModal');
   const modalBody = document.getElementById('projectModalBody');
@@ -185,78 +222,22 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all');
 
   /* ==========================================================
-     4b. Footer year
+     5b. Footer year
      ========================================================== */
   const footerYear = document.getElementById('footerYear');
   if (footerYear) footerYear.textContent = new Date().getFullYear();
 
   /* ==========================================================
-     6. Scroll-reveal animations
+     6. Skills & Contact grids — same stagger effect as before
+        (unchanged, only the Projects grid was switched to plain
+        .reveal above).
      ========================================================== */
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  function observeRevealTargets() {
-    document.querySelectorAll('.reveal:not(.is-visible), .reveal-stagger:not(.is-visible)')
-      .forEach(el => revealObserver.observe(el));
-  }
-  observeRevealTargets();
-
-  // Re-observe after project cards re-render (filter clicks) so the new
-  // cards get the same stagger-in effect.
-  const projectsGridEl = document.getElementById('projectsGrid');
-  if (projectsGridEl) {
-    const gridObserver = new MutationObserver(() => {
-      projectsGridEl.classList.remove('is-visible');
-      observeRevealTargets();
-    });
-    gridObserver.observe(projectsGridEl, { childList: true });
-  }
+  document.querySelectorAll('.reveal-stagger:not(.is-visible)').forEach(el => {
+    revealObserver.observe(el);
+  });
 
   /* ==========================================================
-     7. Language switch (EN / HY)
-     ========================================================== */
-  const langToggle = document.getElementById('langToggle');
-  const langToggleLabel = document.getElementById('langToggleLabel');
-  const LANG_KEY = 'portfolio-lang';
-
-  // Only wire this up if the toggle button exists AND a translations
-  // dictionary has been loaded (e.g. via a separate js/translations.js).
-  // Guarded so a missing element/dictionary can't throw and silently
-  // stop the rest of this script from running.
-  if (langToggle && langToggleLabel && typeof translations !== 'undefined') {
-    function applyLanguage(lang) {
-      const dict = translations[lang] || translations.en;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key] !== undefined) {
-          el.textContent = dict[key];
-        }
-      });
-
-      document.documentElement.lang = lang;
-      langToggleLabel.textContent = lang === 'en' ? 'HY' : 'EN';
-      langToggle.setAttribute('title', lang === 'en' ? 'Switch to Armenian' : 'Անցնել անգլերենի');
-      localStorage.setItem(LANG_KEY, lang);
-    }
-
-    langToggle.addEventListener('click', () => {
-      const current = document.documentElement.lang === 'hy' ? 'hy' : 'en';
-      applyLanguage(current === 'en' ? 'hy' : 'en');
-    });
-
-    applyLanguage(localStorage.getItem(LANG_KEY) || 'en');
-  }
-
-  /* ==========================================================
-     8. Welcome banner
+     7. Welcome banner
      ========================================================== */
   const welcomeBanner = document.getElementById('welcomeBanner');
   const welcomeDismiss = document.getElementById('welcomeDismiss');
@@ -264,7 +245,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (welcomeBanner) {
     if (!sessionStorage.getItem(WELCOME_KEY)) {
-      // Small delay so it doesn't compete with the hero's own entrance animation
       setTimeout(() => welcomeBanner.classList.add('is-visible'), 500);
     }
 
@@ -275,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================
-     5. Back to top button
+     8. Back to top button
      ========================================================== */
   const backToTop = document.getElementById('backToTop');
 

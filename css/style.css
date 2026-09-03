@@ -1331,24 +1331,28 @@ section {
 
 /* ---------- 9n. Welcome banner ---------- */
 .welcome-banner {
-  max-height: 0;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   background: linear-gradient(90deg, var(--color-primary), #3A2E6B);
   color: #fff;
-  transition: max-height 0.45s var(--ease);
+  transition: grid-template-rows 0.45s var(--ease);
 }
 .welcome-banner.is-visible {
-  max-height: 80px;
+  grid-template-rows: 1fr;
 }
 
 .welcome-banner__inner {
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-3);
   flex-wrap: wrap;
-  padding-block: 0.65em;
+  padding-inline: var(--sp-3);
   text-align: center;
+}
+.welcome-banner.is-visible .welcome-banner__inner {
+  padding-block: 0.65em;
 }
 
 .welcome-banner p {
@@ -1369,31 +1373,6 @@ section {
 }
 .welcome-banner__close:hover {
   transform: translateY(-1px);
-}
-
-/* ---------- 9o. Language toggle ---------- */
-.lang-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.35em;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
-  padding: 0.4em 0.9em;
-  order: 3;
-  transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
-}
-.lang-toggle svg { width: 15px; height: 15px; }
-.lang-toggle:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-@media (max-width: 860px) {
-  .lang-toggle { order: 2; margin-right: var(--sp-1); }
-  .navbar__toggle { order: 3; }
 }
 
 /* ---------- 8. Mobile nav ---------- */

@@ -76,6 +76,34 @@ const projectsData = [
     image: "./assets/images/hr-analytics.png",
     // note: "Summary dashboard only - the employee-detail drill-down view is a planned next addition."
   },
+{
+id: "movie-industry-analytics",
+title: "Movie Industry Analytics",
+category: "tableau",
+categoryLabel: "Tableau",
+shortDesc: "Interactive Tableau dashboards analyzing movie financial performance, profitability, audience ratings, and industry trends across thousands of films.",
+businessProblem: "Stakeholders needed a way to understand which movies perform best financially and with audiences, identify profitable and loss-making films, and explore how movie performance changes across release years.",
+approach: "Modeled movie, cast, crew, and review data into a relational Tableau data source. Built an interactive Executive Overview dashboard with KPI cards, revenue and release trends, and a budget-versus-revenue analysis. Created a separate Financial Performance dashboard focused on profitability, ROI, profitable versus loss-making movies, and movie-level ROI distribution.",
+tools: ["Tableau", "Tableau Calculated Fields", "Dashboard Actions", "Tableau Relationships"],
+keyAnalysis: [
+"Executive KPI overview covering total movies, revenue, budget, average rating, and average ROI",
+"Revenue and movie release trends across years",
+"Budget versus revenue analysis with popularity and audience rating context",
+"Top 10 most profitable movies and top 10 movies by ROI",
+"Movie profitability distribution based on ROI categories",
+"Average ROI trends by release year and percentage of profitable movies"
+],
+insights: [
+"The dashboards make it possible to compare movie performance across different years and quickly identify financially successful or underperforming films.",
+"ROI analysis provides a view of financial efficiency beyond total revenue, helping distinguish high-revenue movies from movies that generated strong returns relative to their production budget.",
+"Audience ratings, popularity, and financial performance can be explored together to identify patterns between commercial success and audience reception."
+],
+whatLearned: "How to build a multi-dashboard Tableau project from a relational dataset, create calculated financial metrics such as profit and ROI, design KPI-driven dashboards, use Tableau relationships to avoid duplicated measures across multiple tables, and translate business questions into interactive visual analysis.",
+skills: ["Dashboard design", "Financial analysis", "KPI development", "Calculated fields", "Data modeling", "Interactive filtering", "Tableau relationships"],
+githubUrl: null,
+tableauUrl: "https://public.tableau.com/app/profile/elen.davtyan/viz/MovieIndustryAnalytics_17885422482360/FinancialPerformance?publish=yes",
+image: "./assets/images/movie-industry-analytics.png"
+},
 
   {
     id: "sql-sales-analytics",

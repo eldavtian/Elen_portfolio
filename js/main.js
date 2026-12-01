@@ -127,7 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3>${p.title}</h3>
           <p>${p.shortDesc}</p>
           <span class="project-card__link">View details &rarr;</span>
-        </div>
+           
+          </div>
       </article>
     `).join('');
 
